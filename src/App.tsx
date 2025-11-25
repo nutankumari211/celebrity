@@ -1,4 +1,3 @@
-import React from 'react'
 import BackgroundDecorations from './components/BackgroundDecorations'
 import HeroSection from './components/HeroSection'
 import PhotosVideosSection from './components/PhotosVideosSection'
