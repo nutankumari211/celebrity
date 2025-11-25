@@ -1,0 +1,170 @@
+.background-decorations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Large background circles */
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.2;
+  animation: float 25s ease-in-out infinite;
+}
+
+.bg-circle-1 {
+  width: 700px;
+  height: 700px;
+  background: linear-gradient(135deg, #ff1493 0%, #ff4500 100%);
+  top: -250px;
+  left: -250px;
+  animation-delay: 0s;
+}
+
+.bg-circle-2 {
+  width: 900px;
+  height: 900px;
+  background: linear-gradient(135deg, #8a2be2 0%, #ff1493 100%);
+  top: 50%;
+  right: -350px;
+  transform: translateY(-50%);
+  animation-delay: 7s;
+}
+
+.bg-circle-3 {
+  width: 600px;
+  height: 600px;
+  background: linear-gradient(135deg, #ff4500 0%, #ff1493 100%);
+  bottom: -200px;
+  left: 25%;
+  animation-delay: 14s;
+}
+
+/* Curved lines SVG */
+.bg-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.4;
+}
+
+.bg-line {
+  animation: lineMove 18s ease-in-out infinite;
+}
+
+.bg-line-1 {
+  animation-delay: 0s;
+}
+
+.bg-line-2 {
+  animation-delay: 4s;
+}
+
+.bg-line-3 {
+  animation-delay: 8s;
+}
+
+.bg-line-4 {
+  animation-delay: 12s;
+}
+
+/* Abstract shapes */
+.bg-shape {
+  position: absolute;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  filter: blur(50px);
+  opacity: 0.12;
+}
+
+.bg-shape-1 {
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(135deg, #8a2be2 0%, #ff1493 50%, #ff4500 100%);
+  top: 25%;
+  right: 8%;
+  animation: morph 30s ease-in-out infinite;
+}
+
+.bg-shape-2 {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, #ff1493 0%, #ff4500 100%);
+  bottom: 15%;
+  left: 12%;
+  animation: morph 25s ease-in-out infinite reverse;
+}
+
+.bg-shape-3 {
+  width: 350px;
+  height: 350px;
+  background: linear-gradient(135deg, #8a2be2 0%, #ff1493 100%);
+  top: 60%;
+  left: 5%;
+  animation: morph 35s ease-in-out infinite;
+  animation-delay: 10s;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(40px, -40px) scale(1.15);
+  }
+  66% {
+    transform: translate(-30px, 30px) scale(0.95);
+  }
+}
+
+@keyframes lineMove {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-25px);
+    opacity: 0.6;
+  }
+}
+
+@keyframes morph {
+  0%, 100% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+  25% {
+    border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
+  }
+  50% {
+    border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+  }
+  75% {
+    border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .bg-circle-1,
+  .bg-circle-2,
+  .bg-circle-3 {
+    width: 400px;
+    height: 400px;
+  }
+  
+  .bg-shape-1,
+  .bg-shape-2,
+  .bg-shape-3 {
+    width: 250px;
+    height: 250px;
+  }
+}
+

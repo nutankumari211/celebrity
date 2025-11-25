@@ -1,0 +1,166 @@
+/* MAIN SECTION */
+.team-section {
+  position: relative;
+  padding-top: 180px;
+  background: #0b0c16;
+  min-height: 100vh;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* BACKGROUND SEMICIRCLE */
+.team-semicircle {
+  position: absolute;
+  top: 260px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1400px;
+  height: 700px;
+  border-radius: 700px 700px 0 0;
+  background: radial-gradient(circle at center bottom, #1e2230 20%, #0b0c16 80%);
+  opacity: 0.45;
+  z-index: 1;
+}
+
+/* PREVIEW CONTAINER */
+.preview-container {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+/* SMALL PREVIEWS */
+.preview-circle {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0.95;
+  transform: translate(-50%, -50%);
+  transition: all 0.45s ease;
+}
+
+.preview-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* motion effect on slide */
+.preview-move {
+  transform: translate(-50%, -50%) scale(0.85);
+  filter: brightness(0.75);
+}
+
+/* CAROUSEL */
+.team-carousel {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-top: 40px;
+}
+
+.team-main-image {
+  width: 260px;
+  height: 330px;
+  overflow: hidden;
+  background: #111;
+
+  /* ⭐ PERFECT dome shape using PATH */
+  clip-path: path(
+    "M130 0 
+     C 200 0, 260 60, 260 140
+     L 260 330
+     L 0 330
+     L 0 140
+     C 0 60, 60 0, 130 0
+     Z"
+  );
+
+  -webkit-clip-path: path(
+    'M130 0 
+     C 200 0, 260 60, 260 140
+     L 260 330
+     L 0 330
+     L 0 140
+     C 0 60, 60 0, 130 0
+     Z'
+  );
+
+  transition: 0.45s ease;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+}
+
+.team-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* MORPH ANIMATION */
+.morphing {
+  transform: scale(0.88);
+  opacity: 0.6;
+}
+
+/* CAROUSEL ARROWS - Scoped to team-section to prevent conflicts */
+.team-section .team-carousel .carousel-arrow {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.25s ease;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  z-index: auto !important;
+}
+
+.team-section .team-carousel .carousel-arrow:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: none !important;
+}
+
+/* TEXT SECTION */
+.team-info {
+  margin-top: 50px;
+  color: white;
+  z-index: 10;
+  position: relative;
+}
+
+.badge {
+  padding: 10px 22px;
+  border: 2px solid #00ff88;
+  border-radius: 25px;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.team-name {
+  font-size: 44px;
+  font-weight: bold;
+}
+
+.team-description {
+  max-width: 600px;
+  margin: 15px auto;
+  opacity: 0.85;
+  font-size: 18px;
+}

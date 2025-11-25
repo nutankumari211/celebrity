@@ -1,0 +1,178 @@
+/* Section wrapper */
+.pv-section {
+  width: 100%;
+  height: 100vh;
+  background: #090912;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 100px;
+  position: relative;
+  overflow: visible;
+}
+
+/* ---------------------- */
+/*        TABS            */
+/* ---------------------- */
+
+.pv-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px;
+  border-radius: 50px;
+  gap: 8px;
+  z-index: 6; /* keep tabs above everything */
+}
+
+.pv-tab {
+  padding: 10px 34px;
+  border-radius: 40px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.pv-tab.active {
+  background: white;
+  color: black;
+  box-shadow: 0 18px 40px rgba(2,2,6,0.6), inset 0 2px 0 rgba(255,255,255,0.02);
+}
+
+.pv-tab:not(.active):hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------------------- */
+/*     MEDIA ROW          */
+/* ---------------------- */
+
+.pv-media-row {
+  margin-top: 70px;
+  display: flex;
+  gap: 30px;
+  z-index: 5; /* media should sit above semicircle fill */
+}
+
+/* allow wrapping and centering for multiple rows */
+.pv-media-row {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pv-card {
+  width: 160px;
+  height: 160px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 10px 30px rgba(4,6,12,0.6);
+}
+
+/* Circular variant used for top row portrait style (if needed) */
+.pv-card.circular {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(4,6,12,0.6);
+}
+
+@media (max-width: 900px) {
+  .pv-card {
+    width: 140px;
+    height: 140px;
+  }
+
+  .pv-card.circular {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+.pv-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------------------- */
+/*      CURVED ARC        */
+/* ---------------------- */
+
+.pv-curve {
+  /* Make a large filled semicircle that visually wraps the tabs and the top rows of media */
+  position: absolute;
+  /* raise semicircle more so the top arc sits off the viewport like the design */
+  top: -28%;
+  left: 50%;
+  transform: translateX(-50%);
+  /* make wider so the arc reaches far left/right like the screenshot */
+  width: 240%;
+  height: 100vh;
+  z-index: 1; /* behind media and tabs */
+  pointer-events: none;
+  opacity: 1;
+}
+
+.pv-curve svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Arc stroke */
+.pv-curve path {
+  /* fill the semicircle with a subtle gradient to match dark theme and add a faint outline */
+  fill: url(#pvGradient);
+  stroke: rgba(255,255,255,0.06);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* soft outer shadow for depth */
+  filter: drop-shadow(0px 18px 40px rgba(0, 0, 0, 0.7));
+}
+
+/* If you prefer a pure CSS semicircle alternative, use this helper (commented out by default) */
+.pv-semicircle {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1300px;
+  height: 650px;
+  background: linear-gradient(180deg, rgba(34,33,40,1) 0%, rgba(16,15,23,1) 100%);
+  border-radius: 650px 650px 0 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.98;
+}
+
+
+/* .pv-curve {
+  position: absolute;
+  width: 200%;
+  height: 140%;
+  top: -40%;
+  left: -50%;
+  pointer-events: none;
+  z-index: 1;
+
+  background: radial-gradient(
+    ellipse at center top,
+    white,
+  red,
+    green,
+    rgba(255, 255, 255, 0) 70%
+  );
+} */
+
+
+/* Responsive */
+@media (max-width: 900px) {
+  .pv-media-row {
+    flex-direction: column;
+    align-items: center;
+  }
+}

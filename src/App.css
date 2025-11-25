@@ -1,0 +1,11 @@
+.app {
+  min-height: 100vh;
+  position: relative;
+  background-color: #080810;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
